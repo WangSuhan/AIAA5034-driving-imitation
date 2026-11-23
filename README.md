@@ -9,6 +9,38 @@ The project examines two different difficulties:
 
 All learned actions are continuous steering commands. A common speed controller handles longitudinal motion.
 
+![Native MetaDrive view of the goal-conditioned Y-road task](docs/images/metadrive-y-road.png)
+
+*Y-road replay from presentation slide 3. The rendered view illustrates the task; policies receive state observations.*
+
+## Representative results
+
+The plots below are extracted from presentation slides 6 and 11. They show means over three training seeds; shaded bands and error bars indicate sample standard deviations. The two tasks are evaluated separately.
+
+### Y-road recovery
+
+![Off-center Y-road success for BC, DAgger and GAIL with 2, 4 and 8 initial expert demonstrations](docs/images/y-road-recovery.png)
+
+With **two initial demonstrations**, BC achieves **100% centered-start success** but only **33.3% off-center success** from starts offset by ±0.8 m. DAgger reaches **100% off-center success**. The plot shows off-center results on five unseen maps across the three demonstration budgets.
+
+The methods have different learning costs: DAgger collects additional corrective expert labels, while GAIL uses 294,912 environment interactions without new expert labels. Matching initial demonstration counts does not match total supervision or interaction budgets.
+
+### Obstacle avoidance and training budget
+
+![Obstacle completion for Gaussian, GMM and Flow policies after 8,000 and 100,000 training updates](docs/images/obstacle-training-budget.png)
+
+With **eight demonstrations**, continuing training changes completion on five held-out obstacle configurations:
+
+| Policy | 8,000 updates | 100,000 updates |
+| --- | --- | --- |
+| Gaussian | 33.3% | 60.0% |
+| GMM | 86.7% | 95.0% |
+| Flow Matching | 82.2% | 100.0% |
+
+GMM and Flow use a fixed latent per episode for these results. Within each policy family, the data, network and execution settings stay fixed as training continues. The change illustrates why training budget matters when comparing these policies.
+
+These are the recorded experiments. Their PPO teacher came from a two-stage training history; the current teacher entry point starts directly with the final reward settings. Retraining follows the protocol and produces new measurements. Exact replay of the recorded policies requires the original checkpoints, which are kept outside this code repository.
+
 ## Repository layout
 
 | Location | Purpose |
@@ -22,7 +54,7 @@ All learned actions are continuous steering commands. A common speed controller 
 | `scripts/` | Setup and complete experiment commands |
 | `docs/EXPERIMENTS.md` | Protocols, individual commands and artifact requirements |
 
-Training outputs are written to `runs/` and excluded from Git. The repository includes report measurements but excludes trained policies, videos, caches, simulator assets and lecture PDFs.
+Training outputs are written to `runs/` and excluded from Git. Trained policies, videos, caches, simulator assets and lecture PDFs are also excluded.
 
 ## Setup
 
@@ -68,10 +100,6 @@ bash run.sh --config configs/smoke.yaml --out runs/smoke --device cuda
 ```
 
 See [the experiment guide](docs/EXPERIMENTS.md) for individual training stages, resuming, supporting controls and archived-case tools.
-
-At two initial demonstrations, primary BC achieves 100% centered-start success and 33.3% off-center success, while DAgger reaches 100% with additional corrective labels. For eight-demo obstacle policies, Gaussian/GMM/Flow completion changes from 33.3/86.7/82.2% at 8,000 updates to 60.0/95.0/100.0% at 100,000 updates.
-
-These are the recorded experiments. Their PPO teacher came from a two-stage training history; the current teacher entry point starts directly with the final reward settings. Retraining follows the protocol and produces new measurements. Exact replay of the recorded policies requires the original checkpoints, which are kept outside this code repository.
 
 ## Checks
 
