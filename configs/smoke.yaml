@@ -1,0 +1,14 @@
+budgets: [1, 3]
+seeds: [0]
+horizon: 200
+bc_epochs: 2
+dagger_steps: 400
+dagger_round_steps: 200
+dagger_epochs: 2
+gail_steps: 512
+ppo_steps: 256
+eval_maps: [1000, 1001]
+offsets: [-0.8, 0.0, 0.8]
+eval_heading: 0.08
+recovery_steps: 10
+recovery_deadline: 100

@@ -1,0 +1,25 @@
+protocol: flow-study-v2
+pilot_tag: pilot_v2
+budgets: [2, 4, 8]
+seeds: [0, 1, 2]
+additional_multimodal_seeds: [3, 4]
+additional_multimodal_budget: 8
+chunks: [1, 10]
+execute_chunk: 2
+free_updates: 8000
+decision_repeat: 32
+goal_updates: 1200
+dagger_rounds: 5
+dagger_round_steps: 800
+dagger_round_updates: 300
+width: 128
+nfe: 16
+free_repeats: 12
+validation_maps: [700, 701]
+test_maps: [1100, 1101, 1102, 1103, 1104]
+goal_offsets: [-0.8, 0.0, 0.8]
+goal_heading: 0.08
+horizon: 400
+free_start_distance: 3.0
+recovery_stable_steps: 20
+recovery_deadline_steps: 150

@@ -1,0 +1,58 @@
+# Experiment outputs and third-party simulator checkout
+/runs/
+/logs/
+/.runtime/
+/vendor/
+/data/
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Checkpoints, videos, and generated archives
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.avi
+*.webm
+
+# Local credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+
+# LaTeX build files and local previews
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+build.stdout.log
+.preview/
+.history/
+
+# Machine-local publishing records
+/docs/local_*.json

@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.pdf binary
+*.png binary
+*.npz binary
+# Preserve archived measurement bytes used by provenance hashes.
+reports/bc_dagger_gail/data/** -text
