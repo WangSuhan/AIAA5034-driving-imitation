@@ -20,7 +20,6 @@ All learned actions are continuous steering commands. A common speed controller 
 | `obstacle_study/` | Obstacle environment, demonstrations, training, evaluation and probes |
 | `flow_study/` | Shared Gaussian/GMM/Flow policies and supporting Y-road controls |
 | `scripts/` | Setup and complete experiment commands |
-| `reports/bc_dagger_gail/` | English report, figures, tables and exported measurements |
 | `docs/EXPERIMENTS.md` | Protocols, individual commands and artifact requirements |
 
 Training outputs are written to `runs/` and excluded from Git. The repository includes report measurements but excludes trained policies, videos, caches, simulator assets and lecture PDFs.
