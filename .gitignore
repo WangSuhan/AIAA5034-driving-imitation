@@ -32,6 +32,9 @@ venv/
 *.avi
 *.webm
 
+# Curated README demonstration videos
+!/docs/media/*.mp4
+
 # Local credentials and private configuration
 .env
 .env.*

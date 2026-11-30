@@ -1,0 +1,105 @@
+{
+  "renderer": "Native MetaDrive / Panda3D",
+  "presentation": "Outer title bars and unused margins cropped; panel labels, timing and native rollouts retained.",
+  "playback_speed": 2,
+  "terminal_frames": "Terminal panels are held while paired rollouts finish.",
+  "videos": [
+    {
+      "file": "01_y_road_comparison.mp4",
+      "case": "y_road_recovery",
+      "duration_seconds": 7.15,
+      "codec_name": "h264",
+      "width": 1664,
+      "height": 936,
+      "playback_speed": 2,
+      "conditions": "PPO, BC, DAgger and GAIL share map 1000, branch 1, offset -0.8 m and heading error 0.08 rad. Students use two initial demonstrations; DAgger adds corrective labels. Student training seeds: BC 2, DAgger 0, GAIL 1.",
+      "sha256": "353d549417d265f1fed0cca18d37de9a28928e483c4f5fa654c27c89b0785fac"
+    },
+    {
+      "file": "02_expert_action_averaging.mp4",
+      "case": "expert_control_mean",
+      "duration_seconds": 5.25,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 540,
+      "playback_speed": 2,
+      "conditions": "Scenario 1100: a PPO expert bypass versus an open-loop average of left/right expert control sequences. The averaged sequence collides; it is distinct from the learned Gaussian feedback policy.",
+      "sha256": "5282dc3f50a7c2fd7d7a9baf2f11bc8098f760885f74e5f4c08f915e8baa61ea"
+    },
+    {
+      "file": "03_gaussian_bc_examples.mp4",
+      "case": "gaussian_outcomes",
+      "duration_seconds": 5.25,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 540,
+      "playback_speed": 2,
+      "conditions": "Eight demonstrations, scenario 1100. Successful Gaussian policy: seed 0, 8,000 updates. Collision: seed 2, 100,000 updates.",
+      "sha256": "e9e090f43d76ab2994b951261ae710effb460c4d3dc11df4769cf7f9fc644007"
+    },
+    {
+      "file": "04_gmm_flow_two_modes.mp4",
+      "case": "multimodal_bypasses",
+      "duration_seconds": 5.25,
+      "codec_name": "h264",
+      "width": 1664,
+      "height": 936,
+      "playback_speed": 2,
+      "conditions": "Eight demonstrations, scenario 1100, seed 0, 100,000 updates. Fixed weights within each family; GMM trials 0/7 and Flow trials 0/3 yield opposite bypass sides. Latents are fixed within each episode.",
+      "sha256": "94059c41e8a788d89c16380034589a5e46b6160ff1684d6d46b26add1a3b9147"
+    },
+    {
+      "file": "05_flow_training_progress.mp4",
+      "case": "flow_training",
+      "duration_seconds": 5.25,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 540,
+      "playback_speed": 2,
+      "conditions": "Eight demonstrations, scenario 1100, training seed 0, latent trial 0. At 8,000 updates the policy crosses the road boundary; at 100,000 updates it reaches the goal.",
+      "sha256": "b665d255753c42ca18c3923b4f54534061ad4d5188543f27eac8d6a412673d78"
+    }
+  ],
+  "previews": [
+    {
+      "file": "01_y_road_comparison.gif",
+      "width": 800,
+      "height": 450,
+      "frames": 43,
+      "duration_seconds": 7.17,
+      "sha256": "5de2e24a1e55aa7ee27a2c40778d8a95260ad5c5e0abaf87715e2bd61774403d"
+    },
+    {
+      "file": "02_expert_action_averaging.gif",
+      "width": 960,
+      "height": 270,
+      "frames": 42,
+      "duration_seconds": 5.26,
+      "sha256": "417438a6871524a51cc3a9dc1dcb63a93ca78e9bd13c9d96305dd1cc72cc84ba"
+    },
+    {
+      "file": "03_gaussian_bc_examples.jpg",
+      "width": 960,
+      "height": 270,
+      "frames": 1,
+      "duration_seconds": 0.0,
+      "sha256": "018108c2db57d1f1a6ed492fae946f8c32938ad5650749ca6b1fe000b64ce16d"
+    },
+    {
+      "file": "04_gmm_flow_two_modes.jpg",
+      "width": 960,
+      "height": 540,
+      "frames": 1,
+      "duration_seconds": 0.0,
+      "sha256": "986d75fc8e7779c8d291e9f1de485de008f345a87dc76cbfdc92d99f38e9befc"
+    },
+    {
+      "file": "05_flow_training_progress.gif",
+      "width": 960,
+      "height": 270,
+      "frames": 42,
+      "duration_seconds": 5.26,
+      "sha256": "b123d0f7d5a29c05a1ce9f853f09d2aad7a11e9adf042744e249f8af20136b76"
+    }
+  ]
+}

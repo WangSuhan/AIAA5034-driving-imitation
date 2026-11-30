@@ -7,6 +7,9 @@
 *.tex text eol=lf
 *.pdf binary
 *.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
 *.npz binary
 # Preserve archived measurement bytes used by provenance hashes.
 reports/bc_dagger_gail/data/** -text

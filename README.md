@@ -13,6 +13,41 @@ All learned actions are continuous steering commands. A common speed controller 
 
 *Y-road replay from presentation slide 3. The rendered view illustrates the task; policies receive state observations.*
 
+## Driving examples
+
+Selected MetaDrive rollouts at **2× playback**. The three main previews animate below; click any preview to open its full-resolution MP4. Aggregate measurements are in [Representative results](#representative-results), and case conditions are recorded in the [media manifest](docs/media/manifest.json).
+
+### Recovery on the Y road
+
+[![PPO, BC, DAgger and GAIL recovering from the same off-center start](docs/media/01_y_road_comparison.gif)](docs/media/01_y_road_comparison.mp4)
+
+From the same off-center start, the PPO expert, DAgger and the displayed GAIL policy complete the route, while BC crosses the lane-error limit. The students start with **two demonstrations**; DAgger also receives corrective expert labels. BC, DAgger and GAIL use training seeds 2, 0 and 1, respectively. **[Watch MP4 · 7.15 s](docs/media/01_y_road_comparison.mp4)**
+
+### Two safe bypasses can have an unsafe mean
+
+[![The PPO expert avoids the obstacle while averaged expert controls cause a collision](docs/media/02_expert_action_averaging.gif)](docs/media/02_expert_action_averaging.mp4)
+
+The PPO expert clears the obstacle, while the **open-loop average of two expert control sequences** drives into it. This probe illustrates the effect of averaging left/right plans; the learned Gaussian BC controller is evaluated separately with feedback. **[Watch MP4 · 5.25 s](docs/media/02_expert_action_averaging.mp4)**
+
+### Flow BC with more training
+
+[![Matched Flow BC policies at 8,000 and 100,000 training updates](docs/media/05_flow_training_progress.gif)](docs/media/05_flow_training_progress.mp4)
+
+With **eight demonstrations** and the same scenario, training seed and latent sample, the 8,000-update policy crosses the road boundary, while the 100,000-update policy completes the bypass. **[Watch MP4 · 5.25 s](docs/media/05_flow_training_progress.mp4)**
+
+<details>
+<summary>More examples: Gaussian BC outcomes and multimodal bypasses</summary>
+
+| Gaussian BC: success and failure | GMM and Flow: both bypass directions |
+| --- | --- |
+| [![Gaussian BC success and collision](docs/media/03_gaussian_bc_examples.jpg)](docs/media/03_gaussian_bc_examples.mp4) | [![GMM and Flow samples bypass the obstacle on opposite sides](docs/media/04_gmm_flow_two_modes.jpg)](docs/media/04_gmm_flow_two_modes.mp4) |
+| A successful bypass at 8,000 updates (seed 0) and a collision at 100,000 updates (seed 2). | At 100,000 updates, each seed-0 policy produces successful left and right bypasses from the same observed start using different episode latents. |
+| [Watch MP4 · 5.25 s](docs/media/03_gaussian_bc_examples.mp4) | [Watch MP4 · 5.25 s](docs/media/04_gmm_flow_two_modes.mp4) |
+
+Both examples use eight demonstrations. Within each GMM/Flow policy, weights stay fixed across the two sampled rollouts, and each latent is held fixed throughout its episode.
+
+</details>
+
 ## Representative results
 
 The plots below are extracted from presentation slides 6 and 11. They show means over three training seeds; shaded bands and error bars indicate sample standard deviations. The two tasks are evaluated separately.
@@ -52,9 +87,10 @@ These are the recorded experiments. Their PPO teacher came from a two-stage trai
 | `obstacle_study/` | Obstacle environment, demonstrations, training, evaluation and probes |
 | `flow_study/` | Shared Gaussian/GMM/Flow policies and supporting Y-road controls |
 | `scripts/` | Setup and complete experiment commands |
+| `docs/media/` | Short MetaDrive videos and animated previews |
 | `docs/EXPERIMENTS.md` | Protocols, individual commands and artifact requirements |
 
-Training outputs are written to `runs/` and excluded from Git. Trained policies, videos, caches, simulator assets and lecture PDFs are also excluded.
+Training outputs are written to `runs/` and excluded from Git. Selected videos and previews are included under `docs/media/`; trained policies, caches, simulator assets and lecture PDFs remain excluded.
 
 ## Setup
 
